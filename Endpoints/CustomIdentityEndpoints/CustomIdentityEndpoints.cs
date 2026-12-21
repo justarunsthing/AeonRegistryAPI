@@ -71,15 +71,22 @@ namespace AeonRegistryAPI.Endpoints.CustomIdentityEndpoints
         // Route handlers
         private static async Task<IResult> RegisterUser(RegisterUserRequest request, UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, IEmailSender emailSender, IConfiguration config)
         {
-            if (await userManager.FindByEmailAsync(request.Email) is not null)
+            if (string.IsNullOrEmpty(request.Email) || string.IsNullOrEmpty(request.FirstName) || string.IsNullOrEmpty(request.LastName))
             {
-                return Results.BadRequest(new { Error = $"User with email {request.Email} already exists" });
+                return Results.BadRequest(new { Error = "Email, first name, and last name are required" });
+            }
+
+            var email = request.Email;
+
+            if (await userManager.FindByEmailAsync(email) is not null)
+            {
+                return Results.BadRequest(new { Error = $"User with email {email} already exists" });
             }
 
             var user = new ApplicationUser
             {
-                UserName = request.Email,
-                Email = request.Email,
+                UserName = email,
+                Email = email,
                 FirstName = request.FirstName,
                 LastName = request.LastName
             };
@@ -102,12 +109,12 @@ namespace AeonRegistryAPI.Endpoints.CustomIdentityEndpoints
             var baseUrl = config["BaseUrl"] ?? "https://localhost:7103";
 
             await emailSender.SendEmailAsync(
-                request.Email,
+                email,
                 "Welcome to Aeon Registry",
                 $"""
                     Your account has been created. Please change your password by visiting: {baseUrl}/Setpassword.html
                     
-                    {baseUrl}/Setpassword.html?email={request.Email}&resetCode={encodedToken}
+                    {baseUrl}/Setpassword.html?email={email}&resetCode={encodedToken}
                 """);
                 
             return Results.Ok(new { Message = $"User {user.Email} created, password reset link sent" });
@@ -120,7 +127,8 @@ namespace AeonRegistryAPI.Endpoints.CustomIdentityEndpoints
                 return Results.BadRequest(new { Error = "All fields are required" });
             }
 
-            var user = await userManager.FindByEmailAsync(request.Email);
+            var email = request.Email;
+            var user = await userManager.FindByEmailAsync(email);
 
             if (user is null)
             {
@@ -156,7 +164,8 @@ namespace AeonRegistryAPI.Endpoints.CustomIdentityEndpoints
                 return Results.BadRequest(new { Error = "Email address is required" });
             }
 
-            var user = await userManager.FindByEmailAsync(request.Email);
+            var email = request.Email;
+            var user = await userManager.FindByEmailAsync(email);
 
             if (user is null)
             {
@@ -170,7 +179,7 @@ namespace AeonRegistryAPI.Endpoints.CustomIdentityEndpoints
             var resetPasswordLink = $"{baseUrl}/reset-password.html?email={user.Email}&resetCode={encodedToken}";
 
             await emailSender.SendEmailAsync(
-                request.Email,
+                email,
                 "Welcome to Aeon Registry",
                 $"""
                     To reset your password, use this link:

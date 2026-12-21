@@ -158,9 +158,12 @@ namespace AeonRegistryAPI.Data
 
                     // Resolve SubmittedBy + VerifiedBy users
                     var submittedBy = await userManager.FindByEmailAsync(recordImport.SubmittedBy);
-                    var verifiedBy = !string.IsNullOrEmpty(recordImport.VerifiedBy)
-                        ? await userManager.FindByEmailAsync(recordImport.VerifiedBy)
-                        : null;
+                    ApplicationUser? verifiedBy = null;
+
+                    if (!string.IsNullOrEmpty(recordImport.VerifiedBy))
+                    {
+                        verifiedBy = await userManager.FindByEmailAsync(recordImport.VerifiedBy);
+                    }
 
                     if (submittedBy == null)
                     {
