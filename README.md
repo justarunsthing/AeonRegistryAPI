@@ -4,6 +4,22 @@ A small HTTP API for a fictional field catalog. Seven sites are seeded, from the
 
 This is an ASP.NET Core minimal API on .NET 10. PostgreSQL stores the sites, artifacts, images, and catalog notes. Identity issues bearer tokens. Swagger is the UI.
 
+## Live demo
+
+Hosted on Render: [https://justarunsthing-aeon-registry.onrender.com](https://justarunsthing-aeon-registry.onrender.com)
+
+- Portal: [/index.html](https://justarunsthing-aeon-registry.onrender.com/index.html)
+- Covert sites map: [/site/sites-map.html](https://justarunsthing-aeon-registry.onrender.com/site/sites-map.html)
+- Swagger: [/swagger](https://justarunsthing-aeon-registry.onrender.com/swagger)
+
+![Aeon Registry portal](docs/screenshots/home.png)
+
+![Covert sites map](docs/screenshots/sites-map.png)
+
+![Nazca Plateau site details with artifact images](docs/screenshots/site-details.png)
+
+![Swagger UI for the Aeon Registry API](docs/screenshots/swagger.png)
+
 ## Public and private
 
 `GET /api/sites/1` returns the public record for the Mid-Atlantic Ridge site: name, location, coordinates, description, and `PublicNarrative`.
@@ -46,7 +62,7 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Po
 dotnet run --launch-profile https
 ```
 
-Swagger opens at `https://localhost:7103/swagger`. The first run applies migrations and can take a while while the seed images are written into PostgreSQL.
+Swagger opens at `https://localhost:7103/swagger`, or on the live site at `https://justarunsthing-aeon-registry.onrender.com/swagger`. The first run applies migrations and can take a while while the seed images are written into PostgreSQL.
 
 ## Try the split
 
