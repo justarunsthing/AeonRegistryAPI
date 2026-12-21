@@ -242,7 +242,16 @@ async function loadArtifactsForSite(siteId) {
         if (!res.ok) return [];
 
         // PublicArtifactResponse[]
-        return await res.json();
+        const raw = await res.json();
+        if (!Array.isArray(raw)) return [];
+
+        return raw.map(a => ({
+            id: getValue(a, "id", "Id"),
+            name: getValue(a, "name", "Name"),
+            catalogNumber: getValue(a, "catalogNumber", "CatalogNumber"),
+            publicNarrative: getValue(a, "publicNarrative", "PublicNarrative"),
+            primaryImageUrl: getValue(a, "primaryImageUrl", "PrimaryImageUrl")
+        }));
     } catch (err) {
         console.error("Error loading artifacts:", err);
         return [];
@@ -254,9 +263,10 @@ function buildArtifactCard(a) {
     const card = tmpl.content.cloneNode(true);
 
     const img = card.querySelector("img.details-image");
-    if (a.primaryImageUrl && img) {
-        img.src = `${a.primaryImageUrl}?v=${Date.now()}`;
-        img.alt = a.name;
+    const imageUrl = getValue(a, "primaryImageUrl", "PrimaryImageUrl");
+    if (imageUrl && img) {
+        img.src = `${imageUrl}?v=${Date.now()}`;
+        img.alt = a.name || "";
     } else if (img) {
         img.remove();
     }

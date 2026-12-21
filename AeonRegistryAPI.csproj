@@ -25,6 +25,8 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\images\" />
+    <Content Update="Data\SeedData\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Data\SeedData\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

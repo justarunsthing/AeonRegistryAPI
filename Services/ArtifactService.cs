@@ -23,7 +23,7 @@ namespace AeonRegistryAPI.Services
                     SiteId = a.SiteId,
                     SiteName = a.Site != null ? a.Site.Name : string.Empty,
                     PrimaryImageUrl = a.MediaFiles
-                        .Where(m => m.IsPrimary)
+                        .OrderByDescending(m => m.IsPrimary)
                         .Select(m => $"/api/public/artifacts/images/{m.Id}")
                         .FirstOrDefault()
                 }).ToListAsync(ct);
@@ -56,7 +56,7 @@ namespace AeonRegistryAPI.Services
                     SiteId = a.SiteId,
                     SiteName = a.Site != null ? a.Site.Name : string.Empty,
                     PrimaryImageUrl = a.MediaFiles
-                        .Where(m => m.IsPrimary)
+                        .OrderByDescending(m => m.IsPrimary)
                         .Select(m => $"/api/public/artifacts/images/{m.Id}")
                         .FirstOrDefault()
                 }).ToListAsync(ct);
@@ -77,7 +77,7 @@ namespace AeonRegistryAPI.Services
                     Type = a.Type,
                     SiteName = a.Site!.Name,
                     PrimaryImageUrl = a.MediaFiles
-                        .Where(m => m.IsPrimary)
+                        .OrderByDescending(m => m.IsPrimary)
                         .Select(m => $"/api/public/artifacts/images/{m.Id}")
                         .FirstOrDefault()
                 })
@@ -104,7 +104,7 @@ namespace AeonRegistryAPI.Services
                     SiteId = a.SiteId,
                     SiteName = a.Site != null ? a.Site.Name : string.Empty,
                     PrimaryImageUrl = a.MediaFiles
-                        .Where(m => m.IsPrimary)
+                        .OrderByDescending(m => m.IsPrimary)
                         .Select(m => $"/api/public/artifacts/images/{m.Id}")
                         .FirstOrDefault()
                 }).ToListAsync(ct);
@@ -138,7 +138,7 @@ namespace AeonRegistryAPI.Services
                     SiteId = a.SiteId,
                     SiteName = a.Site != null ? a.Site.Name : string.Empty,
                     PrimaryImageUrl = a.MediaFiles
-                        .Where(m => m.IsPrimary)
+                        .OrderByDescending(m => m.IsPrimary)
                         .Select(m => $"/api/public/artifacts/images/{m.Id}")
                         .FirstOrDefault()
                 }).ToListAsync(ct);
@@ -160,7 +160,7 @@ namespace AeonRegistryAPI.Services
                     Type = a.Type,
                     SiteName = a.Site!.Name,
                     PrimaryImageUrl = a.MediaFiles
-                        .Where(m => m.IsPrimary)
+                        .OrderByDescending(m => m.IsPrimary)
                         .Select(m => $"/api/public/artifacts/images/{m.Id}")
                         .FirstOrDefault()
                 })

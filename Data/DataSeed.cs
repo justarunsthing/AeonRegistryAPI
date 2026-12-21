@@ -13,8 +13,13 @@ namespace AeonRegistryAPI.Data
             PropertyNameCaseInsensitive = true
         };
 
+        private static string _seedDataRoot = Path.Combine(Directory.GetCurrentDirectory(), "Data", "SeedData");
+
         public static async Task ManageDataAsync(IServiceProvider svcProvider)
         {
+            var env = svcProvider.GetRequiredService<IHostEnvironment>();
+            _seedDataRoot = ResolveSeedDataRoot(env);
+
             await using var dbContextSvc = svcProvider.GetRequiredService<ApplicationDbContext>();
 
             // Apply any pending migrations
@@ -34,10 +39,23 @@ namespace AeonRegistryAPI.Data
 
         #region seed data
 
+        private static string ResolveSeedDataRoot(IHostEnvironment env)
+        {
+            var candidates = new[]
+            {
+                Path.Combine(env.ContentRootPath, "Data", "SeedData"),
+                Path.Combine(AppContext.BaseDirectory, "Data", "SeedData"),
+                Path.Combine(Directory.GetCurrentDirectory(), "Data", "SeedData")
+            };
+
+            var match = candidates.FirstOrDefault(Directory.Exists);
+            Console.WriteLine($"Seed data root: {match ?? candidates[0]}");
+            return match ?? candidates[0];
+        }
+
         public static string GetSeedPath(params string[] paths)
         {
-            var basePath = Path.Combine(Directory.GetCurrentDirectory(), "Data", "SeedData");
-            return Path.Combine(basePath, Path.Combine(paths));
+            return Path.Combine(_seedDataRoot, Path.Combine(paths));
         }
 
         private static async Task SeedSitesAsync(ApplicationDbContext context)
